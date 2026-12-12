@@ -2,7 +2,7 @@
 const PORTFOLIO_DATA = {
   profile: {
     name: "Arnav Okhade",
-    title: "Product | Strategy | Technology & AI",
+    title: "Product Management | AI, FinTech & Enterprise Products",
     currentRole: "Associate Technical Project Manager @ MAQ Software",
     educationSummary: "MBA (IIM Kashipur '26) • B.Tech (NIT Hamirpur '22)",
     location: "Noida / Bhopal, India",
@@ -11,12 +11,12 @@ const PORTFOLIO_DATA = {
     phone: "+91 9754505450",
     linkedin: "https://www.linkedin.com/in/arnav-okhade-39412a203",
     tagline: "Bridging structured problem solving, business strategy, user research, and practical AI to build scalable products that solve realistic problems.",
-    bio: "I am an MBA graduate from IIM Kashipur with an engineering foundation from NIT Hamirpur and 2+ years of enterprise software experience at Oracle and MAQ Software. My focus is entirely on product thinking - deconstructing complex market dynamics, architecting defensible unit economics, designing intuitive user journeys, and leveraging practical AI workflows to solve realistic problems.",
+    bio: "MBA graduate from IIM Kashipur with an engineering foundation from NIT Hamirpur and 2+ years across enterprise FinTech products, technology delivery, analytics, and AI. Independently built and shipped a live AI financial-modelling agent, backed by Oracle FLEXCUBE feature delivery and cross-functional execution at MAQ Software.",
     stats: [
-      { label: "National Recognitions", value: "7+", sub: "Finalist & Semifinalist Finishes" },
-      { label: "Cycle Time Reduction", value: "70%", sub: "Via SpecKit Workflows" },
-      { label: "Core Banking Uptime", value: "99%", sub: "Oracle FLEXCUBE LATAM" },
-      { label: "Modeled Business Value", value: "₹200Cr+", sub: "Across Real-World Cases" }
+      { label: "National Recognitions", value: "7", sub: "Finalist & Semifinalist Finishes" },
+      { label: "Cycle Time Reduction", value: "~70%", sub: "Via SpecKit Workflows" },
+      { label: "Core Banking Uptime", value: "~99%", sub: "Oracle FLEXCUBE LATAM" },
+      { label: "Modeled Business Value", value: "~₹200Cr+", sub: "Across Real-World Cases" }
     ],
     aspirations: {
       headline: "Building the Next Generation of High-Impact, Defensible Products",
@@ -47,29 +47,51 @@ const PORTFOLIO_DATA = {
       ]
     },
     skills: {
+      product: [
+        "Product Management",
+        "Product Strategy",
+        "Product Discovery",
+        "Requirements Gathering",
+        "Agile",
+        "Stakeholder Management"
+      ],
+      analyticsTech: [
+        "SQL",
+        "Excel",
+        "Power BI",
+        "Data-Driven Decision Making",
+        "Azure DevOps",
+        "PL/SQL"
+      ],
+      ai: [
+        "Generative AI",
+        "LLM Applications",
+        "SpecKit",
+        "Spec-Driven Development",
+        "AI Workflow Automation",
+        "Agentic AI"
+      ],
       hardSkills: [
         "Product Management",
-        "Practical AI & Prompt Engineering",
-        "AI-Augmented Product Workflows",
-        "Product Analytics & Metrics Design",
-        "Power BI & DAX Modeling",
-        "Agile & Scrum Execution",
-        "PL/SQL & Database Architecture",
-        "System Architecture & Workflows",
-        "Financial Modeling & Unit Economics",
-        "Azure DevOps (ADO) Governance",
-        "Debugging & Root-Cause Analysis",
-        "User Journey & Opportunity Mapping",
-        "MS Excel (Advanced Modeling)"
+        "SQL",
+        "Excel",
+        "Power BI",
+        "Azure DevOps",
+        "PL/SQL",
+        "Generative AI",
+        "LLM Applications",
+        "SpecKit",
+        "Spec-Driven Development",
+        "AI Workflow Automation",
+        "Agentic AI"
       ],
       softSkills: [
-        "First-Principles Strategic Thinking",
-        "Cross-Functional Team Leadership",
-        "Executive Stakeholder Alignment",
-        "Ground-Level User Empathy",
-        "Negotiation & Vendor Engagement",
-        "Navigating High Ambiguity",
-        "Clear & Persuasive Communication"
+        "Product Strategy",
+        "Product Discovery",
+        "Requirements Gathering",
+        "Agile",
+        "Stakeholder Management",
+        "Data-Driven Decision Making"
       ]
     }
   },
@@ -82,14 +104,14 @@ const PORTFOLIO_DATA = {
       period: "May 2026  -  Present",
       location: "Noida, India",
       badge: "Current Role",
-      summary: "Leading technical product delivery and engineering operations across a 40+ member cross-functional team, spearheading AI-assisted requirement workflows and enterprise reporting governance.",
+      summary: "Leading project execution and AI agent delivery across a 25+ member cross-functional team, championing SpecKit / Spec-Driven Development and self-service enterprise reporting solutions.",
       highlights: [
-        "Reduced Power Pages requirement-to-delivery enhancement effort by 70% through SpecKit-driven structured workflows.",
-        "Boosted engineering throughput by 3.3× through reusable implementation frameworks, saving close to 35 hours per 10 change requests.",
-        "Enhanced governance visibility for 70+ reporting assets through ADO dashboards tracking PR compliance, sprint execution, and automated delivery tracking.",
-        "Orchestrated cross-functional roadmaps, dependency resolution, and executive stakeholder alignment across 40+ engineering and QA team members."
+        "Delivered a self-service AI support agent in 6.56 seconds average response time by leading project execution for a Copilot Studio solution indexing 1,700+ tickets, 45 reports, and 5 semantic models.",
+        "Enhanced customer self-service across 60+ reports by leading development of 4-5 specialized AI agents for faster data discovery, querying, and reasoning, with a unified orchestrator planned.",
+        "Drove 30%+ time savings by championing SpecKit / Spec-Driven Development adoption across use cases throughout the project (alongside ~70% enhancement effort reduction in Power Pages delivery).",
+        "Sustained sprint velocity for a 25+ member team with 30+ stories per sprint in Azure DevOps and tracking delivery progress."
       ],
-      skills: ["Technical Product Management", "AI Workflows", "Agile Execution", "Azure DevOps", "Stakeholder Alignment"]
+      skills: ["Product Management", "Agentic AI", "SpecKit", "Spec-Driven Development", "Azure DevOps", "Stakeholder Management"]
     },
     {
       id: "maq-intern",
@@ -100,27 +122,27 @@ const PORTFOLIO_DATA = {
       badge: "MBA Internship",
       summary: "Spearheaded organization-wide learning & development productization and employee training analytics.",
       highlights: [
-        "Increased training engagement from 66.7% to 89.7% across 8 streams and 15+ cross-functional stakeholders.",
-        "Standardized 10+ domain training programs with gamified leaderboards and interactive quizzes, boosting active participation by 24%.",
-        "Built real-time metrics dashboards providing 100% visibility into employee progress and conceptualized an Agile-driven assessment automation framework."
+        "Lifted training engagement from 66.7% to 89.7% by leading learning programs across 8 streams and 15+ stakeholders.",
+        "Grew participation by ~24% by standardizing 10+ domain training programs with interactive quizzes, leaderboards, and targeted interventions.",
+        "Gave 40+ employees real-time progress visibility by building tracking dashboards and ideating assessment automation."
       ],
       skills: ["Product Operations", "Gamification", "Learning Analytics", "Dashboard Design", "Power BI"]
     },
     {
       id: "oracle-dev",
-      role: "Product Developer / Associate Consultant",
-      company: "Oracle",
+      role: "Associate Consultant",
+      company: "Oracle Financial Services Software",
       period: "Jul 2022  -  Jun 2024 (2 Years)",
       location: "Bengaluru, India",
       badge: "Enterprise Tech",
       summary: "Owned end-to-end feature delivery, localization, and system reliability for Oracle FLEXCUBE Core Banking across the LATAM region.",
       highlights: [
-        "Localized Oracle FLEXCUBE for Latin American banking clients, resolving 30+ mission-critical defects and delivering 99% production uptime.",
-        "Owned end-to-end feature lifecycle across backend PL/SQL scripting, API validation, and JavaScript/SOAP frontend integration.",
-        "Expedited feature delivery by 20% through structured cross-regional collaboration across 10+ functional business units.",
-        "Engineered sprint retrospectives and root-cause testing insights, driving a 15% reduction in rework cycles."
+        "Resolved 30+ critical defects, sustaining ~99% uptime, by localizing Oracle FLEXCUBE for LATAM banking markets using PL/SQL.",
+        "Implemented enterprise FinTech features end to end across frontend, backend, testing, and deployment.",
+        "Accelerated delivery by ~20% through stakeholder alignment and cross-functional collaboration across 10+ business functions.",
+        "Improved sprint delivery efficiency by ~15% by conducting retrospectives and leveraging testing insights to reduce rework."
       ],
-      skills: ["Core Banking Systems", "System Workflows", "PL/SQL", "Enterprise Resiliency", "Cross-Functional Collaboration"]
+      skills: ["Core Banking Systems", "System Workflows", "PL/SQL", "Enterprise Resiliency", "Stakeholder Management"]
     }
   ],
 
@@ -130,18 +152,18 @@ const PORTFOLIO_DATA = {
       tag: "AI Product / Equity Research",
       category: "AI & Software Systems",
       title: "Financial Model Impact Analyzer: AI Decision-Support for Equity Research",
-      subtitle: "Connecting management commentary and analyst notes directly to forecast assumptions and Excel financial models.",
+      subtitle: "Python, Gemini 2.5 Flash, Streamlit | Aug 2026 - Sep 2026 | Connecting calls, models, and notes to forward-looking assumptions.",
       award: "Featured AI Product",
       team: "Solo Creator (Arnav Okhade)",
       productPrinciple: "Surface what needs attention - don't make the decision for the analyst.",
-      techStack: ["Python", "Google Gemini", "OpenPyXL", "PyMuPDF", "Streamlit"],
+      techStack: ["Python", "Gemini 2.5 Flash", "OpenPyXL", "PyMuPDF", "Streamlit"],
       liveDemo: "https://financial-model-impact-agent.streamlit.app/",
-      executiveSummary: "Financial Model Impact Analyzer is an AI-powered decision-support tool engineered for equity research analysts. Following corporate earnings releases and broker note publications, analysts spend hours manually cross-referencing disclosures with complex spreadsheet models to determine which forward-looking assumptions need revision. This AI agent connects qualitative commentary directly to specific forecast assumptions and Excel cells, explaining the rationale, citing source pages, and tracing downstream formula impacts while adhering strictly to the core principle: Surface what needs attention; don't make the decision for the analyst.",
+      executiveSummary: "Financial Model Impact Analyzer is a public MVP AI decision-support agent engineered for equity research. It productizes 3-source earnings analysis by mapping earnings calls, financial models across 2 model states, and analyst notes directly to forward-looking forecast assumptions and Excel cells, strengthened with 4 explainability layers (rationale, evidence, citations, confidence scores) while adhering to the core principle: Surface what needs attention; don't make the decision for the analyst.",
       heroMetrics: [
-        { label: "Multi-Source Analysis", value: "3 Streams" },
-        { label: "Impact Detection", value: "Cell-Level" },
-        { label: "Dependency Tracing", value: "Downstream" },
-        { label: "Control Paradigm", value: "Human-in-Loop" }
+        { label: "Multi-Source Analysis", value: "3 Sources" },
+        { label: "Model States Mapped", value: "2 States" },
+        { label: "Explainability Layers", value: "4 Layers" },
+        { label: "Core MVP Modules", value: "3 Modules" }
       ],
       sections: {
         problem: {
@@ -160,11 +182,11 @@ const PORTFOLIO_DATA = {
           ]
         },
         research: {
-          title: "Target User Research & Core Product Principle",
+          title: "Workflow Discovery & Core Product Principle",
           points: [
-            "Interviewed equity research analysts and financial modeling associates to map their quarter-end triage process.",
+            "Mapped the post-earnings equity research workflow across call transcripts, broker analyst notes, and Excel financial models to pinpoint where manual cross-referencing breaks down.",
             "Established the core product principle: 'Surface what needs attention - don't make the decision for the analyst.'",
-            "Discovered that analysts require: 1) Multi-source synthesis, 2) Cell-level precision, 3) Complete visibility into downstream formula impacts, and 4) Clear distinction between historical actuals and forecast periods."
+            "Identified four core analyst requirements: 1) Multi-source synthesis, 2) Cell-level precision, 3) Complete visibility into downstream formula impacts, and 4) Clear distinction between historical actuals and forecast periods."
           ]
         },
         constraints: {
@@ -180,16 +202,16 @@ const PORTFOLIO_DATA = {
           points: [
             "Decision-Support Over Full Automation: Chose human-in-the-loop review over automated spreadsheet editing to build user trust in high-stakes finance.",
             "Specialized Document Ingestion Pipeline: Utilized PyMuPDF for high-fidelity extraction of transcripts and broker notes, coupled with OpenPyXL for deep spreadsheet AST parsing.",
-            "Grounded Reasoning Engine: Orchestrated Google Gemini to map natural language statements directly to spreadsheet coordinate coordinates."
+            "Grounded Reasoning Engine: Orchestrated Gemini 2.5 Flash across 3 core components (PDF/Excel parsing, Gemini reasoning, Streamlit) to map guidance across 2 model states."
           ]
         },
         solution: {
           title: "Key Capabilities & System Architecture",
           points: [
-            "📄 Multi-Source Analysis: Concurrently evaluates earnings call transcripts, broker analyst research notes, and live Excel (.xlsx) financial models.",
-            "🎯 Cell-Level Impact Detection: Identifies potentially affected forecast cells and maps qualitative guidance directly to model drivers.",
+            "📄 Multi-Source Analysis: Productizes 3-source earnings analysis across earnings call transcripts, broker analyst notes, and live Excel (.xlsx) financial models.",
+            "🎯 Cell-Level Impact Detection: Flags cell-level model impacts by mapping guidance to Excel across 2 model states and identifying forward-looking driver changes.",
             "🔗 Dependency Tracing: Automatically traces assumptions through mathematical formulas to downstream model outputs like net income and valuation.",
-            "🔍 Explainable Recommendations: Outputs structured recommendations featuring comprehensive rationale + evidence + transcript page citations.",
+            "🔍 4 Explainability Layers: Strengthens auditability with structured rationale, supporting evidence, exact source page citations, and confidence scores.",
             "🧠 Historical vs Forecast Awareness: Automatically avoids recommending changes to historical actuals, focusing exclusively on forward forecast years.",
             "👤 Human-in-the-Loop Interface: Clean Streamlit application flags areas for review, enabling the analyst to inspect, accept, or reject recommendations."
           ]
@@ -222,6 +244,13 @@ const PORTFOLIO_DATA = {
       featured: true,
       award: "National 1st Runner-Up • AGI Growth X (HEAL 2025)",
       team: "Arnav Okhade, Bhanu Prakash Singhal, Diya Modi (Team Stagnant)",
+      decks: [
+        {
+          title: "Original Competition Deck (14 Slides)",
+          subtitle: "Team Stagnant • National 1st Runner-Up Submission",
+          file: "assets/decks/heal-2025-deck.pdf"
+        }
+      ],
       heroMetrics: [
         { label: "Recurring Impact", value: "₹78.45 Cr/yr" },
         { label: "Inventory Days", value: "50 → 35 Days" },
@@ -309,6 +338,13 @@ const PORTFOLIO_DATA = {
       featured: true,
       award: "National Semifinalist (Top 150 / 10,000+ teams) • Nothing Incubator 2025",
       team: "Team We Something (Arnav Okhade, et al.)",
+      decks: [
+        {
+          title: "Original Competition Deck (3 Strategy Boards)",
+          subtitle: "Team We Something • Top 1.6% National Semifinalist Submission",
+          file: "assets/decks/nothing-2025-deck.pdf"
+        }
+      ],
       heroMetrics: [
         { label: "Hardware Gross Margin", value: "~55%" },
         { label: "Creator Rev-Share", value: "70 / 30" },
@@ -394,6 +430,13 @@ const PORTFOLIO_DATA = {
       featured: true,
       award: "National Finalist (Top 28 Teams Nationally) • Policython 2025",
       team: "Team D'Ciphers (Arnav Okhade, et al. - IIM Kashipur)",
+      decks: [
+        {
+          title: "Original Competition Deck (15 Slides)",
+          subtitle: "Team D'Ciphers • Policython × QCI 2025 National Finalist Submission",
+          file: "assets/decks/policython-2025-deck.pdf"
+        }
+      ],
       heroMetrics: [
         { label: "Liquidity Preserved", value: ">70%" },
         { label: "AI Override Ratio", value: "<5%" },
@@ -469,24 +512,41 @@ const PORTFOLIO_DATA = {
     {
       id: "reliance-2025",
       title: "Smart Cradle: Reusable IoT Frame & Ground-Worker Incentive Architecture",
-      subtitle: "Reliance Retail The Idea Buzz 2025 | National Semifinalist (Top 32 / 3,000+ Teams)",
+      subtitle: "Reliance Retail The Idea Buzz 2025 | National Semifinalist (Top 32 among 2,500+ Teams)",
       tag: "Physical Ops Tech & Supply Chain Product Operations",
       category: "Operations & Strategy",
       featured: true,
       award: "National Semifinalist • Reliance Retail (The Idea Buzz 2025)",
       team: "Team BuzzerThinkers (Arnav Okhade, Bhanu Prakash Singhal, Nikunj Pandey, Neha Goundadkar)",
-      heroMetrics: [
-        { label: "Annual Damage Prevention", value: "₹10 - 15 Cr" },
-        { label: "Pilot Hub ROI", value: "64%  -  122%" },
-        { label: "Damage Reduction", value: "40%  -  60%" },
-        { label: "Cradle Lifespan", value: "50 - 80 Trips" }
+      decks: [
+        {
+          title: "Main Solution Deck (8 Slides)",
+          subtitle: "Team BuzzerThinkers • Smart Cradle & QR-NFC Accountability",
+          file: "assets/decks/reliance-2025-deck.pdf"
+        },
+        {
+          title: "Vernacular Training Module (4 Pages)",
+          subtitle: "7-Module Hands-On SOP for 120+ DC & Last-Mile Staff",
+          file: "assets/decks/reliance-2025-training-module.pdf"
+        },
+        {
+          title: "Financial Projections & Sensitivity (5 Pages)",
+          subtitle: "Unit Cost Breakdown, Pilot ROI & 10-Hub Sensitivity Model",
+          file: "assets/decks/reliance-2025-financial-projections.pdf"
+        }
       ],
-      executiveSummary: "Eliminated a ₹20 - 30 Lakh loss per 10k deliveries in large appliance transit by designing a reusable bamboo-polymer Smart Cradle with SpotSee tilt indicators, QR/NFC touchpoint logging, and a 7-module vernacular worker training and micro-incentive protocol.",
+      heroMetrics: [
+        { label: "Projected Annual Savings", value: "~₹10 - 15 Cr" },
+        { label: "Handling Efficiency Gain", value: "~55%" },
+        { label: "Last-Mile Damage Cut", value: "~25%" },
+        { label: "Cradle Lifespan", value: "~50 - 80 Trips" }
+      ],
+      executiveSummary: "Diagnosed ~7% handling damage across 6 touchpoints (~₹20 - 30 Lakh loss per 10,000 deliveries) and designed a reusable bamboo-polymer Smart Cradle projecting ~₹10 - 15 Cr annual savings, ~55% handling efficiency gain, and a ~25% cut in last-mile damage via vernacular training for 120+ staff.",
       sections: {
         problem: {
           title: "1. Problem & Real-World Loss",
           points: [
-            "Transit Damage Financial Drain: 7% transit damage across 6 handling touchpoints (DC → Linehaul → Middle-Mile → Last-Mile → Customer), costing ₹20 - 30 Lakhs per 10,000 deliveries (~₹10 - 15 Cr annual loss).",
+            "Transit Damage Financial Drain: Diagnosed ~7% handling damage across 6 touchpoints (DC → Linehaul → Middle-Mile → Last-Mile → Customer), costing ~₹20 - 30 Lakhs per 10,000 deliveries (~₹10 - 15 Cr annual loss).",
             "Vulnerable Appliance SKUs: Refrigerators (Samsung 301L: 321 damage cases; LG 322L: 159 cases) tilted >30° causing compressor fluid leakage and severe cosmetic dents.",
             "Zero Accountability: Subjective visual checks between loaders and drivers led to endless dispute cycles and high reverse-logistics return costs."
           ]
@@ -517,7 +577,7 @@ const PORTFOLIO_DATA = {
           title: "5. Decision Making & Strategic Trade-Offs",
           points: [
             "Reusable Physical Cradle vs Disposable Packaging: Single-use foam and heavy cardboard were environmentally hazardous and failed to prevent internal mechanical tilts. Chose a reusable modular cradle.",
-            "Passive Reactive Indicators vs Expensive Active IoT: Active cellular trackers ($50+/unit) were financially unfeasible; chose passive SpotSee TiltWatch indicators (₹80) paired with QR/NFC checkpoint scans, delivering 100% accountability at 1/10th the cost."
+            "Passive Reactive Indicators vs Expensive Active IoT: Active cellular trackers ($50+/unit) were financially unfeasible; chose passive SpotSee TiltWatch indicators (₹80) paired with QR/NFC checkpoint scans, delivering end-to-end accountability at 1/10th the cost."
           ]
         },
         solution: {
@@ -531,9 +591,9 @@ const PORTFOLIO_DATA = {
         outcome: {
           title: "7. Quantified Financial ROI & Scaled Impact",
           points: [
-            "Pilot Hub ROI (8 Cradles, 1 Hub): Delivered 64% to 122% ROI in Month 1 (preventing ₹48k - ₹65k in claims against a ₹42k investment).",
-            "Scaled 10-Hub Deployment: ₹2.60 Lakhs/month Net Benefit | 38% Recurring Monthly ROI.",
-            "Network Potential: Projected ₹10 - 15 Cr annual damage prevention across Reliance Retail with 40 - 60% reduction in customer return claims."
+            "Handling Efficiency & Pilot ROI: Projected ~55% handling efficiency gain; 8-cradle hub pilot modeled at ~64% - 122% Month-1 ROI.",
+            "Last-Mile Training Impact: Targeted ~25% cut in last-mile damage via vernacular training and micro-incentives for 120+ staff.",
+            "Network Potential: Projected ~₹10 - 15 Cr annual savings across Reliance Retail with ~40 - 60% reduction in customer return claims."
           ]
         },
         learnings: {
@@ -555,58 +615,59 @@ const PORTFOLIO_DATA = {
       award: "Enterprise Engineering Excellence • MAQ Software",
       team: "Arnav Okhade (Associate Technical Project Manager)",
       heroMetrics: [
-        { label: "Cycle Effort Reduction", value: "70%" },
-        { label: "Engineering Throughput", value: "3.3×" },
-        { label: "Hours Saved / 10 CRs", value: "~35 hrs" },
-        { label: "Asset Visibility", value: "70+ Assets" }
+        { label: "Cycle Effort Reduction", value: "~70%" },
+        { label: "SpecKit Time Savings", value: "30%+" },
+        { label: "Engineering Throughput", value: "~3.3×" },
+        { label: "AI Agent Response", value: "6.56s" }
       ],
-      executiveSummary: "Designed and implemented SpecKit-driven structured AI workflows at MAQ Software, slashing Power Pages enhancement cycle time by 70% and boosting engineering throughput by 3.3× across 40+ engineers with automated PR compliance and ADO governance.",
+      executiveSummary: "Championed SpecKit / Spec-Driven Development workflows and self-service Copilot Studio AI agents at MAQ Software across a 25+ member team (30+ stories/sprint), driving 30%+ overall time savings, ~70% Power Pages enhancement effort reduction, and a 6.56-second self-service AI support agent across 60+ reports.",
       sections: {
         problem: {
           title: "1. Problem & Delivery Bottlenecks",
           points: [
             "Ambiguous Requirement Specifications: Change requests (CRs) suffered repeated back-and-forth clarification cycles between clients and developers.",
-            "Rework & Friction: Developers spent up to 35 hours per 10 change requests re-writing boilerplate components and debugging compliance discrepancies."
+            "Rework & Support Load: Developers spent up to ~35 hours per 10 change requests on repetitive implementation cycles, while recurring client reporting queries strained support bandwidth."
           ]
         },
         context: {
           title: "2. Context & Enterprise Scale",
           points: [
-            "40+ member cross-functional team supporting 70+ live enterprise reporting assets and Power Pages web portals."
+            "25+ member cross-functional team sustaining 30+ stories per sprint in Azure DevOps while supporting 60+ enterprise reports, 5 semantic models, 1,700+ historical tickets, and Power Pages web portals."
           ]
         },
         research: {
           title: "3. Research & Root-Cause Friction",
           points: [
-            "Analyzed historical sprint retrospectives: 65% of sprint delay was attributable to underspecified edge cases and fragmented component documentation."
+            "Analyzed historical sprint retrospectives and ticket backlogs, finding that recurring sprint delays stemmed from underspecified edge cases, rework cycles, and fragmented documentation across reporting assets."
           ]
         },
         constraints: {
           title: "4. Constraints & Enterprise Standards",
           points: [
-            "Strict security & PR compliance standards; code generation could not bypass human code review or automated quality gates."
+            "Strict security & PR compliance standards; Spec-Driven AI workflows and Copilot Studio agents could not bypass human code review, semantic model permissions, or automated quality gates."
           ]
         },
         decisionMaking: {
           title: "5. Decision Making & Framework Architecture",
           points: [
-            "Created 'SpecKit': A standardized prompt and specification synthesis framework that converts raw client briefs into structured specifications, automated test cases, and modular template components."
+            "Adopted SpecKit / Spec-Driven Development: Standardized structured specifications, acceptance criteria, and reusable templates before implementation.",
+            "Multi-Agent Self-Service Strategy: Built specialized domain AI agents (indexing tickets, reports, and semantic models) with a unified orchestrator planned rather than one overloaded monolithic bot."
           ]
         },
         solution: {
           title: "6. Solution Architecture",
           points: [
-            "SpecKit Prompt-to-Workflow Pipeline: Ingests unstructured client requests and outputs structured acceptance criteria and API schemas.",
-            "Reusable Implementation Component Library: Pre-validated UI and data binding modules.",
-            "Azure DevOps Real-Time Governance Dashboard: Tracking PR compliance, cycle velocity, and active sprint health."
+            "SpecKit Spec-to-Delivery Pipeline: Converts unstructured client requests into structured specifications, acceptance criteria, and reusable implementation templates.",
+            "Self-Service AI Support Agent (Copilot Studio): Indexed 1,700+ tickets, 45 reports, and 5 semantic models for instant self-service resolution.",
+            "Specialized Multi-Agent Suite & ADO Governance: Led development of 4-5 specialized AI agents across 60+ reports for faster data discovery, querying, and reasoning alongside Azure DevOps velocity tracking."
           ]
         },
         outcome: {
           title: "7. Quantified Productivity Impact",
           points: [
-            "70% reduction in Power Pages enhancement effort.",
-            "3.3× boost in engineering throughput, saving ~35 hours per 10 change requests.",
-            "100% audit visibility across 70+ enterprise reporting assets."
+            "Drove 30%+ time savings across SpecKit / Spec-Driven Development use cases, alongside ~70% enhancement effort reduction and ~3.3× throughput (~35 hrs saved per 10 CRs) in Power Pages delivery.",
+            "Delivered the self-service AI support agent with a 6.56-second average response time.",
+            "Sustained sprint velocity for a 25+ member team delivering 30+ stories per sprint in Azure DevOps."
           ]
         },
         learnings: {
@@ -627,6 +688,13 @@ const PORTFOLIO_DATA = {
       featured: false,
       award: null,
       team: "RustProof Innovators (Arnav Okhade, Bhanu Prakash Singhal, Rahul Batavia)",
+      decks: [
+        {
+          title: "Original Competition Deck (4 Slides)",
+          subtitle: "Team RustProof Innovators • Tata Steel Steel-a-thon Season XII",
+          file: "assets/decks/tata-steel-2025-deck.pdf"
+        }
+      ],
       heroMetrics: [
         { label: "Topline Growth", value: "+₹7 - 10 Cr/mo" },
         { label: "Delivery Lead Time", value: "60d → ≤10d" },
@@ -706,6 +774,13 @@ const PORTFOLIO_DATA = {
       featured: false,
       award: null,
       team: "Team Defame (Arnav Okhade, Bhanu Prakash Singhal, Diya Modi)",
+      decks: [
+        {
+          title: "Original Competition Deck (15 Slides)",
+          subtitle: "Team Defame • IDFC FIRST Bank FAME 5.0 Track 4 Submission",
+          file: "assets/decks/idfc-2025-deck.pdf"
+        }
+      ],
       heroMetrics: [
         { label: "Net Contribution / Family", value: "₹50,240/yr" },
         { label: "Maintenance Adherence", value: "85%+" },
@@ -792,6 +867,13 @@ const PORTFOLIO_DATA = {
       featured: false,
       award: "Innovation Finalist • SBI Life IdeationX 2.0",
       team: "PlanB Engineers (Arnav Okhade, Bhanu Prakash Singhal, Diya Modi)",
+      decks: [
+        {
+          title: "Original Competition Deck (10 Slides)",
+          subtitle: "Team PlanB Engineers • SBI Life IdeationX 2.0 Submission",
+          file: "assets/decks/sbi-life-2025-deck.pdf"
+        }
+      ],
       heroMetrics: [
         { label: "LTV : CAC Ratio", value: "4.5 : 1" },
         { label: "Micro-Premium", value: "From ₹1/Day" },
@@ -864,20 +946,20 @@ const PORTFOLIO_DATA = {
 
     {
       id: "strategic-mgmt-2025",
-      title: "Unlocking ₹12,000 Cr Growth in the Indian Paint Industry (Ansoff Strategy & AR Packaging)",
-      subtitle: "Strategic Management Research | IIM Kashipur (2025)",
+      title: "Unlocking ~₹10,000 - 12,000 Cr Growth in the Indian Paint Industry (Ansoff Strategy & AR Packaging)",
+      subtitle: "Strategic Management | IIM Kashipur (Feb 2025 - Mar 2025)",
       tag: "Business Strategy & Market Expansion",
       category: "Operations & Strategy",
       featured: false,
       award: "Academic Strategy Research • IIM Kashipur",
       team: "Arnav Okhade",
       heroMetrics: [
-        { label: "Market Opportunity", value: "₹10,000 - 12,000 Cr" },
+        { label: "Sized Opportunity", value: "~₹10k - 12k Cr" },
         { label: "Industry Size", value: "₹70,000+ Cr" },
-        { label: "Eco Impact Cut", value: "40 - 60%" },
+        { label: "Eco Impact Cut", value: "~40 - 60%" },
         { label: "Strategic Paths", value: "4-Path Ansoff" }
       ],
-      executiveSummary: "Conducted an in-depth strategic analysis of the ₹70,000+ Cr Indian paint industry, identifying 6 major competitive risks and modeling a 4-path Ansoff growth strategy with AR visualization and recyclable packaging.",
+      executiveSummary: "Analyzed the ₹70,000+ Cr Indian paint industry (Feb 2025 - Mar 2025), identifying 6 major risks and 5 competitive strengths while sizing a ~₹10,000 - 12,000 Cr opportunity via a 4-path Ansoff growth strategy and projecting ~40 - 60% lower environmental impact through AR visualization and recyclable packaging.",
       sections: {
         problem: {
           title: "1. Problem & Industry Volatility",
@@ -1025,23 +1107,27 @@ const PORTFOLIO_DATA = {
 
   certifications: [
     {
-      name: "Strategy in a V.U.C.A World",
-      issuer: "Alba Business School, Greece",
-      desc: "Advanced strategic decision-making in volatile, uncertain, complex, and ambiguous markets."
-    },
-    {
-      name: "Investment Risk Management (Treynor Ratio & Portfolio Risk)",
-      issuer: "Coursera",
-      desc: "Quantifying risk-adjusted returns, systematic risk exposure, and portfolio optimization."
+      name: "International Immersion: Strategy in a V.U.C.A World",
+      issuer: "Alba Graduate Business School, Athens, Greece",
+      date: "Apr 2026",
+      desc: "Strategic decision-making and global business strategy in volatile, uncertain, complex, and ambiguous environments."
     },
     {
       name: "Data Visualization with Power BI",
       issuer: "Great Learning",
-      desc: "Enterprise metrics dashboard design, DAX data modeling, and business KPI tracking."
+      date: "Aug 2024",
+      desc: "Core Power BI dashboard design, visual analytics, and business KPI reporting."
+    },
+    {
+      name: "Investment Risk Management",
+      issuer: "Coursera",
+      date: "Jul 2024",
+      desc: "Quantifying risk-reward trade-offs and portfolio performance using the Treynor Ratio."
     },
     {
       name: "Fundamentals of Stock Market & Technical Analysis",
       issuer: "NSE / Industry Certification",
+      date: null,
       desc: "Market microstructure, valuation multiples, and technical charting."
     }
   ]

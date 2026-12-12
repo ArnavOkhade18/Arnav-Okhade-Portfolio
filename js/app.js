@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   Router.register("about", renderAboutView);
   Router.register("resume", renderResumeView);
   Router.register("case-studies", () => renderCaseStudiesDirectoryView("all"));
-  Router.register("podium", () => renderCaseStudiesDirectoryView("podium"));
+  Router.register("podium", () => renderCaseStudiesDirectoryView("finalist"));
   Router.register("case", (caseId) => renderCaseDetailView(caseId));
   Router.register("experience", renderExperienceView);
   Router.register("frameworks", renderFrameworksView);
@@ -133,8 +133,8 @@ function renderHomeView() {
             </p>
             <div class="bento-badge-group" style="margin: 8px 0 16px;">
               <span class="hero-badge">💼 ATPM @ MAQ Software</span>
-              <span class="hero-badge">🏛️ Ex-Oracle (Core Banking)</span>
-              <span class="hero-badge">🤖 Practical AI & Systems</span>
+              <span class="hero-badge">🏛️ Ex-Oracle (FinTech / FLEXCUBE)</span>
+              <span class="hero-badge">🤖 Agentic AI & SpecKit</span>
             </div>
           </div>
 
@@ -150,12 +150,12 @@ function renderHomeView() {
             <span class="case-tag-pill" style="background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.25);">Curriculum Vitae</span>
             <h3 style="font-size: 1.35rem; font-weight: 700; margin: 12px 0 8px;">Executive Resume</h3>
             <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
-              Explore the complete 1-to-1 CV spanning enterprise experience, education, consulting projects, and skills.
+              Explore the complete 1-to-1 CV spanning enterprise experience, AI agents, education, projects, and skills.
             </p>
             <div style="padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-md); border: 1px solid var(--border-color); font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px;">
-              <div>• 2+ Years Enterprise Experience</div>
-              <div>• 7+ National Case Podiums</div>
-              <div>• Top Technical & PM Skills</div>
+              <div>• 2+ Years Enterprise Tech & PM</div>
+              <div>• National Finalist & Semifinalist</div>
+              <div>• AI Agents, Analytics & Strategy</div>
             </div>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border-color);">
@@ -199,11 +199,11 @@ function renderHomeView() {
               <h3 style="font-size: 1.25rem; font-weight: 600; margin: 4px 0 8px; cursor: pointer;" onclick="Router.navigate('#case/financial-model-analyzer')">Financial Model Impact Analyzer</h3>
             </div>
             <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
-              AI-powered decision-support tool for equity research connecting earnings calls and analyst notes directly to forecast cells and Excel models.
+              AI decision-support tool for equity research mapping 3-source earnings analysis across 2 Excel model states with 4 explainability layers.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;">
               <span class="skill-tag" style="color: var(--accent-cyan);">Python</span>
-              <span class="skill-tag" style="color: var(--accent-cyan);">Gemini</span>
+              <span class="skill-tag" style="color: var(--accent-cyan);">Gemini 2.5 Flash</span>
               <span class="skill-tag" style="color: var(--accent-cyan);">OpenPyXL</span>
               <span class="skill-tag" style="color: var(--accent-cyan);">PyMuPDF</span>
               <span class="skill-tag" style="color: var(--accent-cyan);">Streamlit</span>
@@ -396,9 +396,9 @@ function renderCaseCardHTML(item) {
       <div>
         ${metricsHTML}
         <div class="case-footer">
-          <span>${item.liveDemo ? `<a href="${item.liveDemo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color: var(--accent-cyan); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">Live App ↗</a>` : '8-Stage PM Breakdown'}</span>
+          <span>${item.liveDemo ? `<a href="${item.liveDemo}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color: var(--accent-cyan); font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">Live App ↗</a>` : (item.decks && item.decks.length ? `<span style="color: var(--accent-cyan); font-weight: 600;">📊 Original PPT Deck${item.decks.length > 1 ? ` (${item.decks.length})` : ''} + Analysis</span>` : '8-Stage PM Breakdown')}</span>
           <span class="case-read-btn">
-            Read Case Study 
+            ${item.decks && item.decks.length ? 'View Deck & Case Study' : 'Read Case Study'} 
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
           </span>
         </div>
@@ -422,7 +422,7 @@ function renderCaseDetailView(caseId) {
       <div class="container" style="padding: 80px 24px; text-align: center;">
         <h2>Case Study Not Found</h2>
         <p style="color: var(--text-muted); margin: 12px 0 24px;">The requested case study does not exist or has moved.</p>
-        <button class="btn btn-primary" onclick="Router.navigate('#podium')">Back to Case Studies</button>
+        <button class="btn btn-primary" onclick="Router.navigate('#case-studies')">Back to Case Studies</button>
       </div>
     `;
     return;
@@ -458,7 +458,18 @@ function renderCaseDetailView(caseId) {
     })
     .join("");
 
-  const tocHTML = sectionKeys
+  const hasDecks = Array.isArray(caseItem.decks) && caseItem.decks.length > 0;
+  const deckTocHTML = hasDecks
+    ? `
+    <li>
+      <a href="#sec-original-deck" class="toc-link active" onclick="handleCaseTocScroll(event, 'sec-original-deck')">
+        0. Original PPT Deck
+      </a>
+    </li>
+  `
+    : "";
+
+  const tocHTML = deckTocHTML + sectionKeys
     .map(
       (s) => `
     <li>
@@ -469,6 +480,76 @@ function renderCaseDetailView(caseId) {
   `
     )
     .join("");
+
+  const activeDeck = hasDecks ? caseItem.decks[0] : null;
+  const deckSectionHTML = hasDecks
+    ? `
+      <section class="deck-showcase-section" id="sec-original-deck">
+        <div class="deck-toolbar">
+          <div class="deck-title-wrap">
+            <span class="deck-kicker">0. Primary Submission • Actual Competition Work</span>
+            <h2 class="deck-heading" id="caseDeckActiveTitle">${activeDeck.title}</h2>
+            <p class="deck-sub" id="caseDeckActiveSub">${activeDeck.subtitle}</p>
+          </div>
+          <div class="deck-actions">
+            <a id="caseDeckOpenLink" href="${activeDeck.file}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 7px 14px; font-size: 0.82rem;">
+              <span>Open Fullscreen ↗</span>
+            </a>
+            <a id="caseDeckDownloadLink" href="${activeDeck.file}" download class="btn btn-secondary" style="padding: 7px 14px; font-size: 0.82rem;">
+              <span>Download PDF ↓</span>
+            </a>
+          </div>
+        </div>
+
+        ${caseItem.decks.length > 1 ? `
+          <div class="deck-selector-row" id="caseDeckSelectorRow">
+            ${caseItem.decks
+              .map(
+                (d, idx) => `
+              <button type="button" class="deck-selector-pill ${idx === 0 ? 'active' : ''}" data-deck-idx="${idx}" onclick="switchCaseDeck('${caseItem.id}', ${idx})">
+                ${d.title}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        ` : ""}
+
+        <div class="deck-viewer-frame">
+          <iframe
+            id="caseDeckIframe"
+            class="deck-iframe"
+            src="${activeDeck.file}#toolbar=1&navpanes=0&view=FitH"
+            title="${caseItem.title} - ${activeDeck.title}"
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <div class="deck-mobile-fallback">
+          <span>Scroll inside the viewer above to read every slide, or open in a full tab on mobile.</span>
+          <a href="#sec-problem" onclick="handleCaseTocScroll(event, 'sec-problem')" style="color: var(--accent-cyan); font-weight: 600;">
+            Continue to 8-Stage PM Analysis ↓
+          </a>
+        </div>
+      </section>
+    `
+    : "";
+
+  const viewTabsHTML = hasDecks
+    ? `
+      <div class="case-view-tabs" id="caseViewTabs" role="tablist">
+        <button type="button" class="case-view-tab-btn active" data-mode="both" onclick="setCaseViewMode('both')">
+          <span>📊 Original PPT Deck + Analysis (Deck First)</span>
+        </button>
+        <button type="button" class="case-view-tab-btn" data-mode="deck" onclick="setCaseViewMode('deck')">
+          <span>🎯 Presentation Deck Only</span>
+        </button>
+        <button type="button" class="case-view-tab-btn" data-mode="analysis" onclick="setCaseViewMode('analysis')">
+          <span>📝 8-Stage PM Breakdown Only</span>
+        </button>
+      </div>
+    `
+    : "";
 
   const heroMetricsHTML = caseItem.heroMetrics
     ? `
@@ -514,6 +595,11 @@ function renderCaseDetailView(caseId) {
         </button>
 
         <div class="case-action-group">
+          ${hasDecks ? `
+            <a href="${activeDeck.file}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 6px 12px; font-size: 0.82rem;">
+              <span>Open PPT Deck ↗</span>
+            </a>
+          ` : ""}
           <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.82rem;" onclick="copyToClipboard(window.location.href, 'Case study link copied!')">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
             <span>Share Case</span>
@@ -567,10 +653,15 @@ function renderCaseDetailView(caseId) {
         ${heroMetricsHTML}
       </header>
 
+      ${viewTabsHTML}
+
+      <!-- Original Competition PPT / Solution Deck Shown First -->
+      ${deckSectionHTML}
+
       <!-- Layout with Sticky TOC Sidebar -->
-      <div class="case-layout-grid">
+      <div class="case-layout-grid" id="caseAnalysisWrapper">
         <aside class="case-toc-sticky">
-          <div class="toc-title">8-Stage PM Index</div>
+          <div class="toc-title">${hasDecks ? 'Deck & 8-Stage Index' : '8-Stage PM Index'}</div>
           <ul class="toc-list" id="caseTocList">
             ${tocHTML}
           </ul>
@@ -603,12 +694,57 @@ function handleCaseTocScroll(e, secId) {
   }
 }
 
+function switchCaseDeck(caseId, deckIndex) {
+  const caseItem = PORTFOLIO_DATA.caseStudies.find((c) => c.id === caseId);
+  if (!caseItem || !caseItem.decks || !caseItem.decks[deckIndex]) return;
+  const deck = caseItem.decks[deckIndex];
+
+  const titleEl = document.getElementById("caseDeckActiveTitle");
+  const subEl = document.getElementById("caseDeckActiveSub");
+  const iframeEl = document.getElementById("caseDeckIframe");
+  const openEl = document.getElementById("caseDeckOpenLink");
+  const dlEl = document.getElementById("caseDeckDownloadLink");
+
+  if (titleEl) titleEl.textContent = deck.title;
+  if (subEl) subEl.textContent = deck.subtitle;
+  if (iframeEl) iframeEl.src = `${deck.file}#toolbar=1&navpanes=0&view=FitH`;
+  if (openEl) openEl.href = deck.file;
+  if (dlEl) dlEl.href = deck.file;
+
+  document.querySelectorAll("#caseDeckSelectorRow .deck-selector-pill").forEach((btn) => {
+    const idx = Number(btn.getAttribute("data-deck-idx"));
+    btn.classList.toggle("active", idx === deckIndex);
+  });
+}
+
+function setCaseViewMode(mode) {
+  const deckSec = document.getElementById("sec-original-deck");
+  const analysisWrap = document.getElementById("caseAnalysisWrapper");
+  if (!deckSec || !analysisWrap) return;
+
+  if (mode === "deck") {
+    deckSec.style.display = "block";
+    analysisWrap.style.display = "none";
+  } else if (mode === "analysis") {
+    deckSec.style.display = "none";
+    analysisWrap.style.display = "grid";
+  } else {
+    deckSec.style.display = "block";
+    analysisWrap.style.display = "grid";
+  }
+
+  document.querySelectorAll("#caseViewTabs .case-view-tab-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
+  });
+}
+
 function handleCaseDetailScroll() {
-  const sections = document.querySelectorAll(".case-section-block");
+  const sections = document.querySelectorAll(".deck-showcase-section, .case-section-block");
   let activeId = "";
   sections.forEach((sec) => {
+    if (sec.style.display === "none") return;
     const rect = sec.getBoundingClientRect();
-    if (rect.top <= 140) {
+    if (rect.top <= 160) {
       activeId = sec.id;
     }
   });
@@ -664,7 +800,7 @@ function renderResumeView() {
           <img src="assets/arnav-okhade.jpg" alt="Arnav Okhade" style="width: 76px; height: 76px; border-radius: 14px; object-fit: cover; object-position: top; border: 1px solid var(--border-color); flex-shrink: 0;" />
           <div>
             <h2 class="resume-name" style="margin-bottom: 2px;">${prof.name}</h2>
-            <div class="resume-subtitle" style="margin-bottom: 6px;">Master of Business Administration (2024 - 2026) • IIM Kashipur</div>
+            <div class="resume-subtitle" style="margin-bottom: 6px;">Product Management | MBA, IIM Kashipur | AI, FinTech & Enterprise Products | Ex-Oracle, MAQ Software</div>
             <div class="resume-contacts" style="justify-content: flex-start;">
               <a href="mailto:${prof.email}" style="color: var(--accent-cyan);">${prof.email}</a>
               <span>•</span>
@@ -679,6 +815,15 @@ function renderResumeView() {
           </div>
         </div>
 
+        <!-- Professional Summary -->
+        <div class="resume-sec-title" style="margin-top: 0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Professional Summary</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+          MBA graduate with 2+ years across enterprise FinTech products, technology delivery, analytics, and AI. Independently built and shipped a live financial-modelling AI agent, backed by Oracle FLEXCUBE feature delivery and cross-functional execution at MAQ Software.
+        </p>
+
         <!-- Experience -->
         <div class="resume-sec-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
@@ -687,46 +832,107 @@ function renderResumeView() {
 
         <div class="resume-entry">
           <div class="resume-entry-header">
-            <div><span class="resume-entry-role">Associate Technical Project Manager</span>  -  <span class="resume-entry-company">MAQ Software</span></div>
-            <span class="resume-entry-period">May 2026  -  Present</span>
+            <div><span class="resume-entry-role">Associate Technical Project Manager</span> - <span class="resume-entry-company">MAQ Software</span></div>
+            <span class="resume-entry-period">May 2026 - Present</span>
           </div>
           <ul class="resume-bullets">
-            <li>Reduced Power Pages enhancement effort by 70% through SpecKit-driven workflows, streamlining requirement-to-delivery execution cycles.</li>
-            <li>Boosted engineering throughput by 3.3× through reusable implementation frameworks, saving close to 35 hours per 10 change requests.</li>
-            <li>Enhanced governance visibility for 70+ reporting assets through ADO dashboards tracking PR compliance, sprint execution, and workflows.</li>
-            <li>Led execution across a 40+ member team through dependency resolution, stakeholder alignment, governance, and delivery tracking.</li>
+            <li>Delivered a self-service AI support agent in 6.56 seconds average response time by leading project execution for a Copilot Studio solution indexing 1,700+ tickets, 45 reports, and 5 semantic models.</li>
+            <li>Enhanced customer self-service across 60+ reports by leading development of 4-5 specialized AI agents for faster data discovery, querying, and reasoning, with a unified orchestrator planned.</li>
+            <li>Drove 30%+ time savings by championing SpecKit / Spec-Driven Development adoption across use cases throughout the project (alongside ~70% enhancement effort reduction in Power Pages delivery).</li>
+            <li>Sustained sprint velocity for a 25+ member team with 30+ stories per sprint in Azure DevOps and tracking delivery progress.</li>
           </ul>
         </div>
 
         <div class="resume-entry">
           <div class="resume-entry-header">
-            <div><span class="resume-entry-role">Project Management Intern</span>  -  <span class="resume-entry-company">MAQ Software</span></div>
-            <span class="resume-entry-period">Apr 2025  -  Jun 2025</span>
+            <div><span class="resume-entry-role">Associate Consultant</span> - <span class="resume-entry-company">Oracle Financial Services Software</span></div>
+            <span class="resume-entry-period">Jul 2022 - Jun 2024</span>
           </div>
           <ul class="resume-bullets">
-            <li>Increased training engagement from 66.7% to 89.7% by leading cross-functional learning programs across 8 streams and 15+ stakeholders.</li>
-            <li>Improved participation by 24% through standardizing 10+ domain training programs using quizzes, leaderboards, and learning interventions.</li>
-            <li>Enhanced visibility for 40+ employees by developing real-time dashboards and conceptualizing assessment automation frameworks.</li>
+            <li>Resolved 30+ critical defects, sustaining ~99% uptime, by localizing Oracle FLEXCUBE for LATAM banking markets using PL/SQL.</li>
+            <li>Implemented enterprise FinTech features end to end across frontend, backend, testing, and deployment.</li>
+            <li>Accelerated delivery by ~20% through stakeholder alignment and cross-functional collaboration across 10+ business functions.</li>
+            <li>Improved sprint delivery efficiency by ~15% by conducting retrospectives and leveraging testing insights to reduce rework.</li>
+          </ul>
+        </div>
+
+        <!-- Internships -->
+        <div class="resume-sec-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <span>Internships</span>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <div><span class="resume-entry-role">Project Management Intern</span> - <span class="resume-entry-company">MAQ Software</span></div>
+            <span class="resume-entry-period">Apr 2025 - Jun 2025</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Lifted training engagement from 66.7% to 89.7% by leading learning programs across 8 streams and 15+ stakeholders.</li>
+            <li>Grew participation ~24% by standardizing 10+ domain training programs with interactive quizzes and targeted interventions.</li>
+            <li>Gave 40+ employees real-time progress visibility by building tracking dashboards and ideating assessment automation.</li>
+          </ul>
+        </div>
+
+        <!-- Projects -->
+        <div class="resume-sec-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>Projects</span>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <div><strong style="color: var(--text-primary);">Financial Model Impact Analyzer</strong> | <span class="resume-entry-company">Python, Gemini 2.5 Flash, Streamlit</span> (<a href="https://financial-model-impact-agent.streamlit.app/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">Live App ↗</a>)</div>
+            <span class="resume-entry-period">Aug 2026 - Sep 2026</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Productized 3-source earnings analysis by mapping calls, models, and notes to forward-looking assumptions.</li>
+            <li>Flagged cell-level model impacts by mapping guidance to Excel across 2 model states and tracing formula dependencies.</li>
+            <li>Strengthened auditability with 4 explainability layers: rationale, evidence, citations, confidence scores.</li>
+            <li>Shipped a public MVP by integrating 3 core components: PDF/Excel parsing, Gemini reasoning, Streamlit.</li>
           </ul>
         </div>
 
         <div class="resume-entry">
           <div class="resume-entry-header">
-            <div><span class="resume-entry-role">Product Developer / Associate Consultant</span>  -  <span class="resume-entry-company">Oracle</span></div>
-            <span class="resume-entry-period">Jul 2022  -  Jun 2024 (2 Years)</span>
+            <div><strong style="color: var(--text-primary);">Central Supply Chain Strategy</strong> - <span class="resume-entry-company">Reliance Retail (Live Project)</span></div>
+            <span class="resume-entry-period">Aug 2025 - Sep 2025</span>
           </div>
           <ul class="resume-bullets">
-            <li>Localized core banking product (FLEXCUBE) for LATAM region, resolving 30+ critical defects via PL/SQL, achieving 99% uptime and client trust.</li>
-            <li>Owned end-to-end feature delivery across backend PL/SQL scripting, workflow automation, and production deployment activities.</li>
-            <li>Expedited feature delivery by 20% through cross-functional collaboration and stakeholder alignment across 10+ organizational functions.</li>
-            <li>Defined and implemented sprint retrospectives and testing insights, reducing rework cycles and enhancing sprint delivery efficiency by 15%.</li>
+            <li>Diagnosed ~7% handling damage across 6 touchpoints, a ~Rs. 20-30 lakh loss per 10,000 deliveries.</li>
+            <li>Projected ~Rs. 10-15 crore in annual savings and a ~55% handling efficiency gain by designing "Smart Cradle."</li>
+            <li>Targeted a ~25% cut in last-mile damage by developing a vernacular training module for 120+ staff.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <div><strong style="color: var(--text-primary);">Growth Strategy</strong> - <span class="resume-entry-company">Strategic Management, IIM Kashipur</span></div>
+            <span class="resume-entry-period">Feb 2025 - Mar 2025</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Sized a ~Rs. 10,000-12,000 crore opportunity by developing a 4-path Ansoff growth strategy across adjacent segments.</li>
+            <li>Identified 6 major risks and 5 competitive strengths by analyzing the Rs. 70,000+ crore paint industry.</li>
+            <li>Projected ~40-60% lower environmental impact through AR visualization and recyclable packaging.</li>
+          </ul>
+        </div>
+
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <div><strong style="color: var(--text-primary);">Marketing Research</strong> - <span class="resume-entry-company">Seva Satra Foundation</span></div>
+            <span class="resume-entry-period">2024</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Surveyed 1,000+ families in Vishwakarma Nagar slums to assess sanitation and welfare accessibility gaps.</li>
+            <li>Designed strategies for healthcare, training, and legal aid, improving livelihood prospects by ~25%.</li>
+            <li>Produced comprehensive policy-driven reports, raising ₹5,000+ in funds to support welfare initiatives.</li>
           </ul>
         </div>
 
         <!-- Education -->
         <div class="resume-sec-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-          <span>Educational Background</span>
+          <span>Education</span>
         </div>
         <table class="resume-table">
           <thead>
@@ -740,24 +946,24 @@ function renderResumeView() {
           <tbody>
             <tr>
               <td><strong>MBA</strong></td>
-              <td>Indian Institute of Management (IIM), Kashipur</td>
-              <td>6.94 CGPA</td>
+              <td>Indian Institute of Management, Kashipur</td>
+              <td>69.40%</td>
               <td>2024 - 2026</td>
             </tr>
             <tr>
-              <td><strong>B. Tech (Electrical Engineering)</strong></td>
-              <td>National Institute of Technology (NIT), Hamirpur</td>
+              <td><strong>B.Tech, Electrical Engineering</strong></td>
+              <td>National Institute of Technology, Hamirpur</td>
               <td>80.20%</td>
               <td>2018 - 2022</td>
             </tr>
             <tr>
-              <td><strong>Class XII, Science</strong></td>
+              <td><strong>Class XII, CBSE</strong></td>
               <td>Campion School, Bhopal (CBSE)</td>
-              <td>86.40%</td>
+              <td>86.20%</td>
               <td>2016 - 2017</td>
             </tr>
             <tr>
-              <td><strong>Class X, General Studies</strong></td>
+              <td><strong>Class X, CBSE</strong></td>
               <td>Campion School, Bhopal (CBSE)</td>
               <td>89.30%</td>
               <td>2014 - 2015</td>
@@ -765,94 +971,92 @@ function renderResumeView() {
           </tbody>
         </table>
 
-        <!-- Projects -->
-        <div class="resume-sec-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          <span>Key Consulting & Product Projects</span>
-        </div>
-
-        <div class="resume-entry">
-          <div class="resume-entry-header">
-            <div><strong style="color: var(--text-primary);">Central Supply Chain</strong>  -  <span class="resume-entry-company">Reliance Retail (2025)</span></div>
-          </div>
-          <ul class="resume-bullets">
-            <li>Identified 7% damage in appliance handling at 6 touchpoints, revealing ₹20 - 30L loss per 10k deliveries.</li>
-            <li>Designed a Smart Cradle that enhanced handling efficiency by 55%, enabling annual savings of ₹10 - 15 Cr.</li>
-            <li>Built a vernacular training and incentive module for 120+ staff, to make last mile deliveries safer by 25%.</li>
-          </ul>
-        </div>
-
-        <div class="resume-entry">
-          <div class="resume-entry-header">
-            <div><strong style="color: var(--text-primary);">Strategic Management</strong>  -  <span class="resume-entry-company">IIM Kashipur (2025)</span></div>
-          </div>
-          <ul class="resume-bullets">
-            <li>Analyzed the ₹70,000+ crore paint industry, identifying 6 major risks and 5 competitive strengths.</li>
-            <li>Modeled a 4-path Ansoff growth strategy unlocking ₹10,000 - ₹12,000Cr opportunity across segments.</li>
-            <li>Recommended AR and recyclable-packaging initiatives reducing environmental impact by 40 - 60%.</li>
-          </ul>
-        </div>
-
-        <div class="resume-entry">
-          <div class="resume-entry-header">
-            <div><strong style="color: var(--text-primary);">Marketing Research</strong>  -  <span class="resume-entry-company">Seva Satra Foundation (2024)</span></div>
-          </div>
-          <ul class="resume-bullets">
-            <li>Surveyed 1,000+ families in Vishwakarma Nagar slums to assess sanitation and welfare accessibility gaps.</li>
-            <li>Designated strategies for healthcare, training, and legal aid, improving livelihood prospects by 25%.</li>
-            <li>Produced comprehensive policy-driven reports, raising ₹5,000+ in funds to support welfare initiatives.</li>
-          </ul>
-        </div>
-
-        <!-- Awards -->
+        <!-- Case Competitions -->
         <div class="resume-sec-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
-          <span>Academic Achievements & Case Competitions</span>
+          <span>Case Competitions</span>
         </div>
         <ul class="resume-bullets">
-          <li><strong>National 1st Runner-Up</strong> in AGI Growth X - HEAL 2025, outperforming 500+ teams.</li>
-          <li><strong>National Finalist</strong> in Policython by QCI × MDI Murshidabad, ranking in the top 28 teams nationally.</li>
-          <li><strong>National Semi-finalist</strong> in Nothing Incubator 2025, ranking in top 1.6% out of 10,000+ teams.</li>
-          <li><strong>National Semi-finalist</strong> in Reliance Retail, The Idea Buzz 2025, among top 32 of 2,500+ teams.</li>
-          <li><strong>National Semi-finalist</strong> in TVS Credit E.P.I.C 7.0, among top 200 of 9,000+ participating teams.</li>
-          <li><strong>National Finalist</strong> in HeadHunters, IIM Indore.</li>
-          <li><strong>Silver Medalist</strong> in ESBP among 300+ peers, delivering client-focused sustainability strategies.</li>
+          <li><strong>National 1st Runner-Up</strong>, AGI Growth X: HEAL 2025 (outperformed 500+ teams).</li>
+          <li><strong>National Semi-Finalist</strong> - Reliance Retail: The Idea Buzz 2025 (top 32 among 2,500+ teams).</li>
+          <li><strong>National Semi-Finalist</strong>, Nothing Incubator 2025 (top 1.6% of 10,000).</li>
+          <li><strong>National Semi-Finalist</strong>, TVS Credit E.P.I.C 7.0 (top 200 of 9,000+).</li>
+          <li><strong>National Finalist</strong>, Policython by QCI × MDI Murshidabad (top 28 teams nationally).</li>
+          <li><strong>National Finalist</strong>, HeadHunters, IIM Indore.</li>
+          <li><strong>Silver Medallist</strong> - ESBP, Experiential Learning Program, IIM Kashipur (among 300+ peers).</li>
         </ul>
 
         <!-- Responsibility -->
         <div class="resume-sec-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          <span>Position of Responsibility</span>
+          <span>Positions of Responsibility</span>
         </div>
         <div class="resume-entry">
           <div class="resume-entry-header">
-            <div><strong style="color: var(--text-primary);">Exchange Coordinator</strong>  -  <span class="resume-entry-company">International Relations Committee, IIM Kashipur</span></div>
-            <span class="resume-entry-period">2024  -  2026</span>
+            <div><strong style="color: var(--text-primary);">Exchange Coordinator</strong> - <span class="resume-entry-company">International Relations Committee, IIM Kashipur</span></div>
+            <span class="resume-entry-period">Aug 2024 - Feb 2026</span>
           </div>
           <ul class="resume-bullets">
-            <li>Engaged with 800+ universities, onboarding 4 new partners like TUM Germany and COPPEAD Brazil.</li>
-            <li>Orchestrated long and short-term exchange programs for 70+ students across 5 partner universities.</li>
-            <li>Executed IIM Kashipur’s MUN with 60+ participants from 20+ colleges, ensuring smooth operations.</li>
-            <li>Drafted and aligned 14+ MoUs with IIM Kashipur’s internationalization and academic collaboration goals.</li>
+            <li>Onboarded 4 international partners, including TUM Germany and COPPEAD Brazil, by engaging 800+ universities.</li>
+            <li>Enabled exchange for 70+ students across 5 partner universities by coordinating programs and drafting 14+ MoUs.</li>
+            <li>Delivered IIM Kashipur's MUN for 60+ participants from 20+ colleges by coordinating operations end to end.</li>
           </ul>
         </div>
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <div><strong style="color: var(--text-primary);">Convener & Co-Convener</strong> - <span class="resume-entry-company">Team Information, Souvenir & Control (ISC), NIT Hamirpur</span></div>
+            <span class="resume-entry-period">2018 - 2022</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Led student executive committee operations, central coordination, and institutional relations across campus festivals.</li>
+            <li>Managed 50+ student volunteers and cross-functional teams ensuring smooth logistics and event governance.</li>
+          </ul>
+        </div>
+        <div class="resume-entry">
+          <div class="resume-entry-header">
+            <div><strong style="color: var(--text-primary);">Co-Coordinator</strong> - <span class="resume-entry-company">Team Finance & Treasury, NIT Hamirpur</span></div>
+            <span class="resume-entry-period">2019 - 2021</span>
+          </div>
+          <ul class="resume-bullets">
+            <li>Managed financial planning, budgeting allocations, expense auditing, and transparent sponsor fund disbursements.</li>
+          </ul>
+        </div>
+
+        <!-- Certifications -->
+        <div class="resume-sec-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span>Certifications</span>
+        </div>
+        <ul class="resume-bullets">
+          ${PORTFOLIO_DATA.certifications
+            .map(
+              (c) => `<li><strong>${c.name}</strong> - ${c.issuer} (${c.desc})${c.date ? ` <span style="color: var(--text-dim); font-family: var(--font-mono); font-size: 0.78rem;">(${c.date})</span>` : ""}</li>`
+            )
+            .join("")}
+        </ul>
 
         <!-- Skills -->
         <div class="resume-sec-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          <span>Skills Matrix</span>
+          <span>Skills</span>
         </div>
         <div class="resume-skills-grid">
           <div class="skills-category-box">
-            <div class="skills-category-title">Hard & Technical Skills</div>
+            <div class="skills-category-title">Product</div>
             <div class="skills-pills-wrap">
-              ${prof.skills.hardSkills.map((s) => `<span class="skill-tag">${s}</span>`).join("")}
+              ${prof.skills.product.map((s) => `<span class="skill-tag">${s}</span>`).join("")}
             </div>
           </div>
           <div class="skills-category-box">
-            <div class="skills-category-title">Product & Strategic Skills</div>
+            <div class="skills-category-title">Analytics & Technology</div>
             <div class="skills-pills-wrap">
-              ${prof.skills.softSkills.map((s) => `<span class="skill-tag" style="color: var(--accent-cyan);">${s}</span>`).join("")}
+              ${prof.skills.analyticsTech.map((s) => `<span class="skill-tag" style="color: var(--accent-cyan);">${s}</span>`).join("")}
+            </div>
+          </div>
+          <div class="skills-category-box">
+            <div class="skills-category-title">AI</div>
+            <div class="skills-pills-wrap">
+              ${prof.skills.ai.map((s) => `<span class="skill-tag" style="color: var(--accent-emerald);">${s}</span>`).join("")}
             </div>
           </div>
         </div>
@@ -1039,7 +1243,7 @@ function renderAboutView() {
               (c) => `
             <div style="padding: 14px 18px; background: var(--bg-tertiary); border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 12px;">
               <div style="font-weight: 700; font-size: 0.92rem; color: var(--text-primary);">${c.name}</div>
-              <div style="font-size: 0.8rem; color: var(--accent-primary); margin-bottom: 4px;">${c.issuer}</div>
+              <div style="font-size: 0.8rem; color: var(--accent-primary); margin-bottom: 4px;">${c.issuer}${c.date ? ` • ${c.date}` : ''}</div>
               <div style="font-size: 0.82rem; color: var(--text-muted);">${c.desc}</div>
             </div>
           `
