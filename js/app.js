@@ -121,7 +121,7 @@ function renderHomeView() {
         <div class="bento-card bento-col-8" onclick="Router.navigate('#about')">
           <div>
             <div class="profile-headshot-container">
-              <img src="assets/arnav-okhade.jpg" alt="Arnav Okhade" class="profile-headshot-img" />
+              <img src="assets/arnav-okhade.jpg?v=2" alt="Arnav Okhade" class="profile-headshot-img" />
               <div>
                 <span class="case-tag-pill">Executive Profile</span>
                 <h2 class="bento-hero-title" style="margin-top: 6px; margin-bottom: 4px;">Arnav Okhade</h2>
@@ -797,7 +797,7 @@ function renderResumeView() {
       <div class="resume-paper">
         <!-- Header with Executive Headshot -->
         <div class="resume-top-banner" style="display: flex; align-items: center; justify-content: center; gap: 24px; text-align: left;">
-          <img src="assets/arnav-okhade.jpg" alt="Arnav Okhade" style="width: 76px; height: 76px; border-radius: 14px; object-fit: cover; object-position: top; border: 1px solid var(--border-color); flex-shrink: 0;" />
+          <img src="assets/arnav-okhade.jpg?v=2" alt="Arnav Okhade" style="width: 92px; height: 92px; border-radius: 16px; object-fit: cover; object-position: center; border: 1px solid var(--border-color); flex-shrink: 0;" />
           <div>
             <h2 class="resume-name" style="margin-bottom: 2px;">${prof.name}</h2>
             <div class="resume-subtitle" style="margin-bottom: 6px;">Product Management | MBA, IIM Kashipur | AI, FinTech & Enterprise Products | Ex-Oracle, MAQ Software</div>
@@ -1176,7 +1176,7 @@ function renderAboutView() {
           <span>Background & Vision</span>
         </div>
         <div class="profile-headshot-container" style="margin-top: 8px;">
-          <img src="assets/arnav-okhade.jpg" alt="Arnav Okhade" class="profile-headshot-img" style="width: 104px; height: 104px;" />
+          <img src="assets/arnav-okhade.jpg?v=2" alt="Arnav Okhade" class="profile-headshot-img" style="width: 124px; height: 124px;" />
           <div>
             <h1 class="page-title" style="margin-bottom: 6px;">Arnav Okhade</h1>
             <p class="page-desc" style="font-size: 0.95rem;">
